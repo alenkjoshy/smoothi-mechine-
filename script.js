@@ -349,3 +349,62 @@ function limitFruitSelection() {
         alert('You can only select up to 3 fruits.');
     }
 }
+
+/**
+ * Display the smoothie order summary
+ */
+function displaySmoothieOrder() {
+    if (!currentSmoothie) return;
+
+    // Update smoothie visual
+    const colorClass = currentSmoothie.getSmoothieColor();
+    smoothieLiquid.className = `smoothie-liquid ${colorClass}`;
+
+    // Update smoothie photo
+    const smoothieImage = currentSmoothie.getSmoothieImage();
+    smoothiePhoto.className = `smoothie-photo ${colorClass}`;
+    smoothiePhoto.innerHTML = `
+        <img src="${smoothieImage.src}" alt="${smoothieImage.alt}" 
+             onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'font-size: 48px; color: #667eea;\'>🍹</div>';">
+    `;
+
+    // Update order details
+    orderDetails.innerHTML = `
+        <h3>Order Details</h3>
+        <ul>
+            <li><strong>Order ID:</strong> ${currentSmoothie.orderId}</li>
+            <li><strong>Customer:</strong> ${currentSmoothie.customerName}</li>
+            <li><strong>Description:</strong> ${currentSmoothie.getDescription()}</li>
+            <li><strong>Order Date:</strong> ${currentSmoothie.orderDate.toLocaleString()}</li>
+        </ul>
+    `;
+
+    // Update price breakdown
+    const breakdown = currentSmoothie.getPriceBreakdown();
+    const total = currentSmoothie.calculatePrice();
+    
+    let breakdownHTML = '<h3>Price Breakdown</h3>';
+    breakdown.forEach(item => {
+        breakdownHTML += `
+            <div class="price-item">
+                <span>${item.item}</span>
+                <span>$${item.price.toFixed(2)}</span>
+            </div>
+        `;
+    });
+    breakdownHTML += `
+        <div class="price-item">
+            <span>Total</span>
+            <span>$${total.toFixed(2)}</span>
+        </div>
+    `;
+    
+    priceBreakdown.innerHTML = breakdownHTML;
+
+    // Show summary section
+    orderSection.style.display = 'none';
+    summarySection.style.display = 'block';
+    
+    // Scroll to summary
+    summarySection.scrollIntoView({ behavior: 'smooth' });
+}
