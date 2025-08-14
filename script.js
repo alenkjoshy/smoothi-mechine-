@@ -408,3 +408,21 @@ function displaySmoothieOrder() {
     // Scroll to summary
     summarySection.scrollIntoView({ behavior: 'smooth' });
 }
+
+/**
+ * Reset the form for a new order
+ */
+function resetForm() {
+    smoothieForm.reset();
+    orderSection.style.display = 'block';
+    summarySection.style.display = 'none';
+    currentSmoothie = null;
+    
+    // Reset smoothie visual
+    smoothieLiquid.className = 'smoothie-liquid';
+    smoothiePhoto.className = 'smoothie-photo';
+    smoothiePhoto.innerHTML = '';
+    
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
