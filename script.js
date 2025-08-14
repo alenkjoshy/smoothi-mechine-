@@ -426,3 +426,6 @@ function resetForm() {
     // Scroll to top
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+// Initialize the application when DOM is loaded
+document.addEventListener('DOMContentLoaded', init);
