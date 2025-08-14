@@ -304,3 +304,40 @@ function handleFormSubmit(event) {
         smoothieCup.classList.remove('creating');
     }, 2000);
 }
+
+/**
+ * Validate form inputs
+ * @param {string} customerName - Customer name
+ * @param {string} base - Selected base
+ * @param {string} size - Selected size
+ * @param {Array} fruits - Selected fruits
+ * @returns {boolean} Validation result
+ */
+function validateForm(customerName, base, size, fruits) {
+    if (!customerName.trim()) {
+        alert('Please enter your name.');
+        return false;
+    }
+    
+    if (!base) {
+        alert('Please select a base for your smoothie.');
+        return false;
+    }
+    
+    if (!size) {
+        alert('Please select a size for your smoothie.');
+        return false;
+    }
+    
+    if (fruits.length === 0) {
+        alert('Please select at least one fruit for your smoothie.');
+        return false;
+    }
+    
+    if (fruits.length > 3) {
+        alert('Please select no more than 3 fruits.');
+        return false;
+    }
+    
+    return true;
+}
