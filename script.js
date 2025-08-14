@@ -341,3 +341,11 @@ function validateForm(customerName, base, size, fruits) {
     
     return true;
 }
+
+function limitFruitSelection() {
+    const fruitCheckboxes = document.querySelectorAll('input[name="fruits"]:checked');
+    if (fruitCheckboxes.length > 3) {
+        this.checked = false;
+        alert('You can only select up to 3 fruits.');
+    }
+}
