@@ -17,3 +17,13 @@ class Smoothie {
         this.orderId = this.generateOrderId();
         this.orderDate = new Date();
     }
+
+    /**
+     * Generate a unique order ID
+     * @returns {string} Unique order ID
+     */
+    generateOrderId() {
+        const timestamp = Date.now().toString(36);
+        const randomStr = Math.random().toString(36).substr(2, 5);
+        return `SM-${timestamp}-${randomStr}`.toUpperCase();
+    }
