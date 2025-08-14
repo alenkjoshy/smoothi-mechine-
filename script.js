@@ -254,3 +254,19 @@ const priceBreakdown = document.getElementById('priceBreakdown');
 const smoothieLiquid = document.getElementById('smoothieLiquid');
 const smoothieCup = document.getElementById('smoothieCup');
 const smoothiePhoto = document.getElementById('smoothiePhoto');
+
+/**
+ * Initialize the application
+ */
+function init() {
+    // Add event listeners
+    smoothieForm.addEventListener('submit', handleFormSubmit);
+    
+    // Add fruit selection limit
+    const fruitCheckboxes = document.querySelectorAll('input[name="fruits"]');
+    fruitCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', limitFruitSelection);
+    });
+
+    console.log('Smoothie Machine initialized successfully!');
+}
