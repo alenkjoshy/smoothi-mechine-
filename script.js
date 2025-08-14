@@ -78,3 +78,52 @@ class Smoothie {
 
         return total;
     }
+
+     /**
+     * Get a detailed description of the smoothie
+     * @returns {string} Formatted description
+     */
+    getDescription() {
+        const sizeNames = {
+            'small': 'Small',
+            'medium': 'Medium',
+            'large': 'Large'
+        };
+
+        const baseNames = {
+            'almond-milk': 'Almond Milk',
+            'coconut-milk': 'Coconut Milk',
+            'oat-milk': 'Oat Milk',
+            'water': 'Water'
+        };
+
+        const fruitNames = {
+            'strawberry': 'Strawberry',
+            'banana': 'Banana',
+            'blueberry': 'Blueberry',
+            'mango': 'Mango',
+            'pineapple': 'Pineapple',
+            'peach': 'Peach'
+        };
+
+        const extraNames = {
+            'protein-powder': 'Protein Powder',
+            'chia-seeds': 'Chia Seeds',
+            'spinach': 'Spinach',
+            'honey': 'Honey'
+        };
+
+        let description = `${sizeNames[this.size]} smoothie with ${baseNames[this.base]}`;
+        
+        if (this.fruits.length > 0) {
+            const fruitList = this.fruits.map(fruit => fruitNames[fruit]).join(', ');
+            description += `, ${fruitList}`;
+        }
+
+        if (this.extras.length > 0) {
+            const extraList = this.extras.map(extra => extraNames[extra]).join(', ');
+            description += `, and ${extraList}`;
+        }
+
+        return description;
+    }
