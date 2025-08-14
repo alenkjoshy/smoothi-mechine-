@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smoothie Machine - Order Your Perfect Smoothie</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍹 Smoothie Machine</h1>
+            <p>Create your perfect smoothie with fresh ingredients!</p>
+        </header>
+
+        <main>
+            <div class="order-section">
+                <h2>Build Your Smoothie</h2>
+                
+                <form id="smoothieForm">
+                    <!-- Base Selection -->
+                    <div class="form-group">
+                        <label for="base">Choose Your Base:</label>
+                        <select id="base" name="base" required>
+                            <option value="">Select a base...</option>
+                            <option value="almond-milk" data-price="0.50">Almond Milk ($0.50)</option>
+                            <option value="coconut-milk" data-price="0.75">Coconut Milk ($0.75)</option>
+                            <option value="oat-milk" data-price="0.60">Oat Milk ($0.60)</option>
+                            <option value="water" data-price="0.00">Water (Free)</option>
+                        </select>
+                    </div>
+
+                    <!-- Size Selection -->
+                    <div class="form-group">
+                        <label>Size:</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="size" value="small" data-price="3.99" required>
+                                <span class="radio-custom"></span>
+                                Small ($3.99)
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="size" value="medium" data-price="4.99" required>
+                                <span class="radio-custom"></span>
+                                Medium ($4.99)
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="size" value="large" data-price="5.99" required>
+                                <span class="radio-custom"></span>
+                                Large ($5.99)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Fruits Selection -->
+                    <div class="form-group">
+                        <label>Select Fruits (Choose up to 3):</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="fruits" value="strawberry" data-price="0.75">
+                                <span class="checkbox-custom"></span>
+                                Strawberry ($0.75)
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="fruits" value="banana" data-price="0.50">
+                                <span class="checkbox-custom"></span>
+                                Banana ($0.50)
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="fruits" value="blueberry" data-price="0.85">
+                                <span class="checkbox-custom"></span>
+                                Blueberry ($0.85)
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="fruits" value="mango" data-price="0.90">
+                                <span class="checkbox-custom"></span>
+                                Mango ($0.90)
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="fruits" value="pineapple" data-price="0.80">
+                                <span class="checkbox-custom"></span>
+                                Pineapple ($0.80)
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="fruits" value="peach" data-price="0.70">
+                                <span class="checkbox-custom"></span>
+                                Peach ($0.70)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Extras -->
+                    <div class="form-group">
+                        <label>Add Extras:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="extras" value="protein-powder" data-price="1.50">
+                                <span class="checkbox-custom"></span>
+                                Protein Powder ($1.50)
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="extras" value="chia-seeds" data-price="0.75">
+                                <span class="checkbox-custom"></span>
+                                Chia Seeds ($0.75)
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="extras" value="spinach" data-price="0.50">
+                                <span class="checkbox-custom"></span>
+                                Spinach ($0.50)
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="extras" value="honey" data-price="0.60">
+                                <span class="checkbox-custom"></span>
+                                Honey ($0.60)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Customer Info -->
+                    <div class="form-group">
+                        <label for="customerName">Your Name:</label>
+                        <input type="text" id="customerName" name="customerName" required placeholder="Enter your name">
+                    </div>
+
+                    <button type="submit" class="order-btn">🍹 Create My Smoothie!</button>
+                </form>
+            </div>
+
+            <!-- Order Summary Section -->
+            <div class="summary-section" id="summarySection" style="display: none;">
+                <h2>Your Smoothie Order</h2>
+                <div class="smoothie-display">
+                    <div class="smoothie-image">
+                        <div class="smoothie-cup" id="smoothieCup">
+                            <div class="smoothie-liquid" id="smoothieLiquid"></div>
+                            <div class="smoothie-straw"></div>
+                        </div>
+                        <div class="smoothie-photo" id="smoothiePhoto">
+                            <!-- Smoothie image will be displayed here -->
+                        </div>
+                    </div>
+                    <div class="order-details" id="orderDetails">
+                        <!-- Order details will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="price-breakdown" id="priceBreakdown">
+                    <!-- Price breakdown will be populated by JavaScript -->
+                </div>
+                <button class="new-order-btn" onclick="resetForm()">Order Another Smoothie</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Smoothie Machine. Made with ❤️ for fresh smoothies!</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
