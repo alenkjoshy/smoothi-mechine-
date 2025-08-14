@@ -270,3 +270,37 @@ function init() {
 
     console.log('Smoothie Machine initialized successfully!');
 }
+
+/**
+ * Handle form submission
+ * @param {Event} event - Form submit event
+ */
+function handleFormSubmit(event) {
+    event.preventDefault();
+    
+    // Show loading animation
+    smoothieCup.classList.add('creating');
+    
+    // Get form data
+    const formData = new FormData(smoothieForm);
+    const customerName = formData.get('customerName');
+    const base = formData.get('base');
+    const size = formData.get('size');
+    const fruits = formData.getAll('fruits');
+    const extras = formData.getAll('extras');
+
+    // Validate form
+    if (!validateForm(customerName, base, size, fruits)) {
+        smoothieCup.classList.remove('creating');
+        return;
+    }
+
+    // Create smoothie object
+    currentSmoothie = new Smoothie(customerName, base, size, fruits, extras);
+    
+    // Simulate processing time
+    setTimeout(() => {
+        displaySmoothieOrder();
+        smoothieCup.classList.remove('creating');
+    }, 2000);
+}
