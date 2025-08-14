@@ -241,3 +241,16 @@ class Smoothie {
 
         return breakdown;
     }
+
+    // Global variables
+let currentSmoothie = null;
+
+// DOM elements
+const smoothieForm = document.getElementById('smoothieForm');
+const summarySection = document.getElementById('summarySection');
+const orderSection = document.querySelector('.order-section');
+const orderDetails = document.getElementById('orderDetails');
+const priceBreakdown = document.getElementById('priceBreakdown');
+const smoothieLiquid = document.getElementById('smoothieLiquid');
+const smoothieCup = document.getElementById('smoothieCup');
+const smoothiePhoto = document.getElementById('smoothiePhoto');
