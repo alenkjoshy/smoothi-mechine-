@@ -27,3 +27,54 @@ class Smoothie {
         const randomStr = Math.random().toString(36).substr(2, 5);
         return `SM-${timestamp}-${randomStr}`.toUpperCase();
     }
+
+     /**
+     * Calculate the total price of the smoothie
+     * @returns {number} Total price
+     */
+    calculatePrice() {
+        let total = 0;
+        
+        // Base price based on size
+        const sizePrices = {
+            'small': 3.99,
+            'medium': 4.99,
+            'large': 5.99
+        };
+        total += sizePrices[this.size] || 0;
+
+        // Add base liquid price
+        const basePrices = {
+            'almond-milk': 0.50,
+            'coconut-milk': 0.75,
+            'oat-milk': 0.60,
+            'water': 0.00
+        };
+        total += basePrices[this.base] || 0;
+
+        // Add fruit prices
+        const fruitPrices = {
+            'strawberry': 0.75,
+            'banana': 0.50,
+            'blueberry': 0.85,
+            'mango': 0.90,
+            'pineapple': 0.80,
+            'peach': 0.70
+        };
+        this.fruits.forEach(fruit => {
+            total += fruitPrices[fruit] || 0;
+        });
+
+        // Add extras prices
+        const extraPrices = {
+            'protein-powder': 1.50,
+            'chia-seeds': 0.75,
+            'spinach': 0.50,
+            'honey': 0.60
+        };
+        this.extras.forEach(extra => {
+            total += extraPrices[extra] || 0;
+        });
+
+        return total;
+    }
