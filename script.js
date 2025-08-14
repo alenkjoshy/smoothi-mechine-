@@ -175,3 +175,69 @@ class Smoothie {
             alt: 'Custom Smoothie'
         };
     }
+
+     /**
+     * Get price breakdown for display
+     * @returns {Array} Array of price items
+     */
+    getPriceBreakdown() {
+        const breakdown = [];
+        
+        // Size price
+        const sizePrices = {
+            'small': 3.99,
+            'medium': 4.99,
+            'large': 5.99
+        };
+        breakdown.push({
+            item: `${this.size.charAt(0).toUpperCase() + this.size.slice(1)} Size`,
+            price: sizePrices[this.size] || 0
+        });
+
+        // Base price
+        const basePrices = {
+            'almond-milk': 0.50,
+            'coconut-milk': 0.75,
+            'oat-milk': 0.60,
+            'water': 0.00
+        };
+        const basePrice = basePrices[this.base] || 0;
+        if (basePrice > 0) {
+            breakdown.push({
+                item: this.base.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase()),
+                price: basePrice
+            });
+        }
+
+        // Fruit prices
+        const fruitPrices = {
+            'strawberry': 0.75,
+            'banana': 0.50,
+            'blueberry': 0.85,
+            'mango': 0.90,
+            'pineapple': 0.80,
+            'peach': 0.70
+        };
+        this.fruits.forEach(fruit => {
+            breakdown.push({
+                item: fruit.charAt(0).toUpperCase() + fruit.slice(1),
+                price: fruitPrices[fruit] || 0
+            });
+        });
+
+        // Extra prices
+        const extraPrices = {
+            'protein-powder': 1.50,
+            'chia-seeds': 0.75,
+            'spinach': 0.50,
+            'honey': 0.60
+        };
+        this.extras.forEach(extra => {
+            breakdown.push({
+                item: extra.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase()),
+                price: extraPrices[extra] || 0
+            });
+        });
+
+        return breakdown;
+    }
