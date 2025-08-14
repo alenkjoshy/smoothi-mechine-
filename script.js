@@ -156,3 +156,22 @@ class Smoothie {
         
         return 'default';
     }
+
+     /**
+     * Get the smoothie image based on ingredients
+     * @returns {Object} Image object with src and alt properties
+     */
+    getSmoothieImage() {
+        const hasStrawberry = this.fruits.includes('strawberry');
+        const hasBanana = this.fruits.includes('banana');
+        const hasBlueberry = this.fruits.includes('blueberry');
+        const hasMango = this.fruits.includes('mango');
+        const hasPineapple = this.fruits.includes('pineapple');
+        const hasSpinach = this.extras.includes('spinach');
+
+        // Default smoothie image
+        return {
+            src: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=400&h=400&fit=crop',
+            alt: 'Custom Smoothie'
+        };
+    }
