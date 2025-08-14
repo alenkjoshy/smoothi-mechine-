@@ -127,3 +127,32 @@ class Smoothie {
 
         return description;
     }
+
+    /**
+     * Get the smoothie color class based on ingredients
+     * @returns {string} CSS class name for smoothie color
+     */
+    getSmoothieColor() {
+        const hasStrawberry = this.fruits.includes('strawberry');
+        const hasBanana = this.fruits.includes('banana');
+        const hasBlueberry = this.fruits.includes('blueberry');
+        const hasMango = this.fruits.includes('mango');
+        const hasPineapple = this.fruits.includes('pineapple');
+        const hasSpinach = this.extras.includes('spinach');
+
+        if (hasStrawberry && hasBanana) return 'strawberry-banana';
+        if (hasBlueberry && (hasStrawberry || hasMango)) return 'berry-blast';
+        if (hasMango && hasPineapple) return 'tropical';
+        if (hasSpinach) return 'green-power';
+        if (hasStrawberry && hasBlueberry) return 'mixed-berry';
+        
+        // Single fruit combinations
+        if (hasStrawberry && this.fruits.length === 1) return 'strawberry';
+        if (hasBanana && this.fruits.length === 1) return 'banana';
+        if (hasBlueberry && this.fruits.length === 1) return 'blueberry';
+        if (hasMango && this.fruits.length === 1) return 'mango';
+        if (hasPineapple && this.fruits.length === 1) return 'pineapple';
+        if (this.fruits.includes('peach') && this.fruits.length === 1) return 'peach';
+        
+        return 'default';
+    }
